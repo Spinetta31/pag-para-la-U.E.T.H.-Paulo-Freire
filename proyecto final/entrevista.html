@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrevistas | U. E. Paulo Freire</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ESCUDO/LOGO.png">
+
+    <style>
+        /* CSS BÁSICO Y PALETA DE COLORES */
+        /* Paleta: #022b38, #034357, #a0a0a0 */
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            background-color: #a0a0a0; 
+            color: #333; 
+        }
+
+        /* HEADER & NAV ESTILOS UNIFICADOS */
+        .top-bar { background-color: #022b38; color: white; padding: 10px 20px; box-shadow: 0 4px 6px -6px rgba(0, 0, 0, 0.5); display: flex; justify-content: flex-start; align-items: center; }
+        .top-bar img { width: 80px; height: 80px; object-fit: cover; margin-right: 20px; flex-shrink: 0; }
+        .school-name-container { font-size: 36px; color: white; font-weight: 700; letter-spacing: 1px; flex-grow: 1; text-align: center; }
+        .header_menu { display: flex; justify-content: center; background-color: #034357; padding: 10px 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .header__menu__link { color: white; text-decoration: none; margin: 0 15px; font-weight: 600; padding: 5px 0; border-bottom: 2px solid transparent; transition: border-bottom 0.3s, color 0.3s; }
+        .header__menu__link:hover { text-decoration: none; border-bottom: 2px solid #a0a0a0; color: #a0a0a0; }
+
+        /* Estilos Específicos para la Imagen */
+        .image-container {
+            padding: 30px 20px;
+            margin: 30px auto;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            flex-grow: 1; /* Permite que el contenedor crezca y empuje el footer hacia abajo */
+        }
+        .image-container h2 {
+            font-weight: 700;
+            color: #022b38;
+            margin-bottom: 20px;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER ESTILOS UNIFICADOS */
+        footer { background-color: #022b38; color: white; padding: 30px 0; text-align: center; margin-top: auto; border-top: 5px solid #034357; }
+        .iconos-redes a { font-size: 40px; margin: 0 15px; text-decoration: none; transition: transform 0.3s ease-in-out, color 0.3s; color: #a0a0a0; }
+        .iconos-redes a:hover { transform: scale(1.1); color: white; }
+
+        /* Media Query (Responsivo) */
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; text-align: center; padding: 10px 10px; }
+            .school-name-container { font-size: 24px; margin-top: 5px; text-align: center; margin-left: 0; }
+            .top-bar img { width: 60px; height: 60px; margin-right: 0; }
+            .header_menu { flex-direction: column; }
+            .header__menu__link { margin: 5px 0; padding: 5px 10px; }
+            .image-container { margin: 15px 10px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <img src="LOGO OFICIAL.png" alt="Logo de la U. E. Paulo Freire">
+        <div class="school-name-container">U. E. Técnico Humanístico Paulo Freire</div>
+    </div>
+
+    <header>
+        <nav class="header_menu">
+            <a class="header__menu__link" href="index.html">INICIO</a>
+            <a class="header__menu__link" href="about.html">HORARIOS</a>
+            <a class="header__menu__link" href="entrevista.html">ENTREVISTAS</a> 
+            <a class="header__menu__link" href="docentes.html">PLANTEL DOC.</a>
+            <a class="header__menu__link" href="curriculo.html">LABORATORIOS</a>
+            <a class="header__menu__link" href="contactanos.html">CONTÁCTANOS</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="image-container">
+            <h2>Horarios de Atención y Entrevistas</h2>
+            
+            <p class="lead">Consulte el siguiente gráfico para conocer los días y horas de atención a los PPFF y entrevistas:</p>
+
+            <img src="ESCUDO/a66ca365-d35f-4e2b-b1ae-2684049ef627.jpg" alt="Horario de entrevistas y atención al público de la Unidad Educativa Paulo Freire">
+            
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>📍 Quintanilla | Sacaba | Cochabamba</p>
+            <p>© 2025 U. E. Técnico Humanístico Paulo Freire. // u.e.t.h.paulofreire2015@gmail.com</p>
+            <div class="iconos-redes mt-3">
+                <a href="https://www.facebook.com/profile.php?id=100057132714670" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/u.e.t.h._paulo_freire/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@user-ls7od3ui3s" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

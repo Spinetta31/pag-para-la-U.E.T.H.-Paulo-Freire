@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantel Docente y Administrativo | U. E. Paulo Freire</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ESCUDO/LOGO.png"> 
+
+    <style>
+        /* Paleta de Colores:
+        * Azul Oscuro (Principal/Texto): #022b38 
+        * Azul Medio (Menú/Acentos): #034357
+        * Gris Claro (Fondo General): #f8f9fa 
+        * Blanco (Contenido/Cards): #ffffff
+        */
+
+        /* [CSS Global Unificado y Mejorado] */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            background-color: #f8f9fa; /* Gris muy suave */
+            color: #333; 
+        }
+
+        .top-bar { 
+            background-color: #022b38; /* Azul Oscuro */
+            color: white; 
+            padding: 10px 20px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+            display: flex; 
+            justify-content: flex-start; 
+            align-items: center; 
+        }
+
+        .top-bar img { 
+            width: 80px; 
+            height: 80px; 
+            object-fit: cover; 
+            margin-right: 20px; 
+            flex-shrink: 0; 
+            border-radius: 50%; /* Opcional: para darle un toque diferente */
+        }
+
+        .school-name-container { 
+            font-size: 30px; /* Tamaño ajustado */
+            color: white; 
+            font-weight: 800; /* Más peso para mejor visibilidad */
+            letter-spacing: 1.5px; 
+            flex-grow: 1; 
+            text-align: center; 
+        }
+
+        .header_menu { 
+            display: flex; 
+            justify-content: center; 
+            background-color: #034357; /* Azul Medio */
+            padding: 12px 0; /* Padding ajustado */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+        }
+
+        .header__menu__link { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 20px; /* Margen aumentado */
+            font-weight: 600; 
+            padding: 5px 0; 
+            border-bottom: 3px solid transparent; /* Grosor ajustado */
+            transition: border-bottom 0.3s, color 0.3s; 
+            font-size: 16px;
+        }
+
+        /* Estilo para el enlace activo */
+        .header__menu__link.active-link,
+        .header__menu__link:hover { 
+            text-decoration: none; 
+            border-bottom: 3px solid #f8f9fa; /* Usamos el gris suave para resaltar */
+            color: #f8f9fa; 
+        }
+
+        /* Estilos Específicos para Docentes (Mejorados) */
+        .docentes-section {
+            padding: 60px 20px; /* Más padding */
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: #ffffff; /* Fondo blanco para el contenido */
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Sombra más elegante */
+            flex-grow: 1;
+        }
+
+        .docentes-section h2 {
+            font-weight: 800;
+            color: #022b38;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 36px;
+        }
+        
+        .docentes-section .lead {
+            color: #034357;
+            font-weight: 600;
+            margin-bottom: 40px !important;
+        }
+
+        .docente-card {
+            border: none; /* Quitamos el borde sólido */
+            border-radius: 10px;
+            padding: 25px 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Alineación al inicio */
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Sombra sutil */
+        }
+
+        .docente-card:hover {
+            transform: translateY(-5px); /* Efecto de elevación */
+            box-shadow: 0 8px 20px rgba(3, 67, 87, 0.2);
+        }
+
+        .docente-card img {
+            width: 110px; /* Tamaño ligeramente ajustado */
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 4px solid #034357; /* Borde más grueso y del color de acento */
+            align-self: center;
+        }
+
+        .docente-card h4 {
+            font-size: 16px; /* Ajuste para mejor lectura en la tarjeta */
+            font-weight: 700;
+            color: #022b38;
+            min-height: 40px; /* Ayuda a mantener la altura del nombre para tarjetas con nombres cortos */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .docente-card p {
+            font-size: 13px;
+            margin-bottom: 0; /* Quitamos el margen inferior */
+            color: #555;
+            font-weight: 600;
+            background-color: #f1f1f1; /* Fondo para el área para resaltarla */
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        /* Ajuste para el botón de Contactar */
+        .contact-btn-wrapper {
+            margin-top: 40px; 
+        }
+
+        .contact-btn-wrapper a {
+            background-color: #034357; /* Color principal */
+            color: white;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px; /* Botón redondeado */
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .contact-btn-wrapper a:hover {
+            background-color: #022b38; /* Color más oscuro en hover */
+            transform: translateY(-2px);
+        }
+
+        /* Footer y Media Queries (Mejorados) */
+        footer { 
+            background-color: #022b38; /* Azul Oscuro */
+            color: white; 
+            padding: 40px 0; 
+            text-align: center; 
+            margin-top: 50px; 
+            border-top: 5px solid #034357; 
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .iconos-redes a { 
+            font-size: 28px; /* Iconos más pequeños y elegantes */
+            margin: 0 10px; 
+            text-decoration: none; 
+            transition: transform 0.3s ease-in-out, color 0.3s; 
+            color: #f8f9fa; /* Color base más claro */
+        }
+
+        .iconos-redes a:hover { 
+            transform: scale(1.2); 
+            color: #a0a0a0; /* Color de acento sutil en hover */
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; text-align: center; padding: 10px; }
+            .school-name-container { font-size: 20px; margin-top: 5px; text-align: center; margin-left: 0; }
+            .top-bar img { width: 50px; height: 50px; margin-right: 0; margin-bottom: 5px; }
+            .header_menu { flex-direction: column; }
+            .header__menu__link { margin: 5px 0; padding: 5px 10px; border-bottom: none !important; }
+            .docentes-section { padding: 30px 10px; margin: 20px auto; }
+            .docente-card h4 { font-size: 15px; min-height: initial; }
+            .docente-card p { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <img src="LOGO OFICIAL.png" alt="Logo de la U. E. Paulo Freire">
+        <div class="school-name-container">U. E. Técnico Humanístico Paulo Freire</div>
+    </div>
+
+    <header>
+        <nav class="header_menu">
+            <a class="header__menu__link" href="index.html">INICIO</a>
+            <a class="header__menu__link" href="about.html">HORARIOS</a>
+            <a class="header__menu__link" href="entrevista.html">ENTREVISTAS</a> 
+            <a class="header__menu__link" href="docentes.html">PLANTEL DOC.</a>
+            <a class="header__menu__link" href="curriculo.html">LABORATORIOS</a>
+            <a class="header__menu__link" href="contactanos.html">CONTÁCTANOS</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="docentes-section">
+            <h2>⭐ Plantel Docente ⭐</h2>
+
+            <p class="lead text-center mb-5">Conozca a nuestro equipo de profesionales dedicados a la educación de calidad.</p>
+
+            <div class="row">
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/omar.png" alt="Docente Omar Aguilar">
+                        <h4>LIC. AGUILAR ARISPE OMAR ALEXANDER</h4>
+                        <p><strong>Área:</strong> FÍSICA - QUÍMICA</p>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/vilma.png" alt="Docente Vilma Aguilar">
+                        <h4>LIC. AGUILAR RAMOS VILMA</h4>
+                        <p><strong>Área:</strong> MATEMÁTICA</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Marcela Arancibia">
+                        <h4>LIC. ARANCIBIA VELASCO MARCELA RAQUEL</h4>
+                        <p><strong>Área:</strong> PSICOLOGÍA - FILOSOFÍA</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/ramiro.png" alt="Docente Edwin Cabrera">
+                        <h4>LIC. CABRERA MARCA EDWIN RAMIRO</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN FÍSICA</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Leyla Cardozo">
+                        <h4>LIC. CARDOZO LIENDO LEYLA</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN FÍSICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Pamela Caro">
+                        <h4>LIC. CARO TARAÑA PAMELA L.</h4>
+                        <p><strong>Materia:</strong> TÉCNICA TECNOLOGÍA GENERAL</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Anabel Chavarría">
+                        <h4>LIC. CHAVARRIA CABRERA ANABEL WARA</h4>
+                        <p><strong>Materia:</strong> BIOLOGÍA - MATEMÁTICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/teresa.png" alt="Docente Teresa Choque">
+                        <h4>LIC. CHOQUE CLAURE TERESA</h4>
+                        <p><strong>Materia:</strong> CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/nilda.png" alt="Docente Nilda Colque">
+                        <h4>LIC. COLQUE RODRIGUEZ NILDA</h4>
+                        <p><strong>Materia:</strong> TÉCNICA TECNOLOGÍA ESPECIALIZADA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Mery Coria">
+                        <h4>LIC. CORIA BONIFACIO MERY TABITA</h4>
+                        <p><strong>Materia:</strong> ARTES PLÁSTICAS Y VISUALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Sonia Delgadillo">
+                        <h4>LIC. DELGADILLO CARORCENO SONIA</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN MUSICAL</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Marizabel Díaz">
+                        <h4>LIC. DIAZ PADILLA MARIZABEL</h4>
+                        <p><strong>Materia:</strong> COMUNICACIÓN Y LENGUAJE</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/patricia.png" alt="Docente Patricia Espinoza">
+                        <h4>LIC. ESPINOZA UGARTE PATRICIA GIOVANA</h4>
+                        <p><strong>Materia:</strong> BIOLOGÍA - QUÍMICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Arial Fernández">
+                        <h4>LIC. FERNANDEZ MONTAÑO ARIAL RAMIRO</h4>
+                        <p><strong>Materia:</strong> VALORES ESPIRITUALIDAD RELIGIÓN</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/roger.png" alt="Docente Roger Fernández">
+                        <h4>LIC. FERNANDEZ VILLCA ROGER RUDY</h4>
+                        <p><strong>Materia:</strong> CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Rouzena Franco">
+                        <h4>LIC. FRANCO SALAS ROUZENA</h4>
+                        <p><strong>Materia:</strong> TÉCNICA TECNOLOGÍA GENERAL</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Javier Gonzales">
+                        <h4>LIC. GONZALES CABA JAVIER VICTOR</h4>
+                        <p><strong>Materia:</strong> LENGUA EXTRANJERA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/juanito.png" alt="Docente Edwin Guarachi">
+                        <h4>LIC. GUARACHI CONDORI EDWIN</h4>
+                        <p><strong>Materia:</strong> FÍSICA - QUÍMICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Wilma Guzman">
+                        <h4>LIC. GUZMAN TORRICO WILMA</h4>
+                        <p><strong>Materia:</strong> LENGUAJE COMUNICACIÓN</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Rony Hinojosa">
+                        <h4>LIC. HINOJOSA ROJAS RONY</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN MUSICAL</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Irma Huallata">
+                        <h4>LIC. HUALLATA CHOQUE IRMA</h4>
+                        <p><strong>Materia:</strong> TÉCNICA TECNOLOGÍA GENERAL</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Oscar Huanca">
+                        <h4>LIC. HUANCA ARRATIA OSCAR GUALDINO</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN MUSICAL - FILOSOFÍA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Ninfa Lopez">
+                        <h4>LIC. LOPEZ IGNACIO NINFA</h4>
+                        <p><strong>Materia:</strong> T.T.E. SISTEMAS INFORMÁTICOS</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/lizbeth.png" alt="Docente Lizbeth Lozano">
+                        <h4>LIC. LOZANO ROJAS LIZBETH JACKELIN</h4>
+                        <p><strong>Materia:</strong> CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/reina.png" alt="Docente Reina Medina">
+                        <h4>LIC. MEDINA IRENE REINA</h4>
+                        <p><strong>Materia:</strong> CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/miguel.png" alt="Docente Miguel Medrano">
+                        <h4>LIC. MEDRANO REAL MIGUEL</h4>
+                        <p><strong>Materia:</strong> EDUCACIÓN FÍSICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Margot Murillo">
+                        <h4>LIC. MURILLO UGARTE MARGOT</h4>
+                        <p><strong>Materia:</strong> BIOLOGÍA GEOGRAFÍA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Galia Olivera">
+                        <h4>LIC. OLIVERA SANCHEZ GALIA</h4>
+                        <p><strong>Materia:</strong> MATEMÁTICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Deysi Olmos">
+                        <h4>LIC. OLMOS LOPEZ DEYSI</h4>
+                        <p><strong>Materia:</strong> TÉCNICA TECNOLOGÍA GENERAL - APL.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Tatiana Orellana">
+                        <h4>LIC. ORELLANA DIAZ TATIANA</h4>
+                        <p><strong>Materia:</strong> BIOLOGÍA QUÍMICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Neisa Peredo">
+                        <h4>LIC. PEREDO ZAMBRANA NEISA</h4>
+                        <p><strong>Materia:</strong> BIOLOGÍA GEOGRAFÍA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/ivar.png" alt="Docente Ivar Pérez">
+                        <h4>LIC. PEREZ BARROZO IVAR</h4>
+                        <p><strong>Materia:</strong> CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Ariel Quispe">
+                        <h4>LIC. QUISPE CUBA ARIEL</h4>
+                        <p><strong>Materia:</strong> T.T.E. SISTEMAS</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/rocio.png" alt="Docente Rocio Sandoval">
+                        <h4>LIC. SANDOVAL ROCHA ROCIO</h4>
+                        <p><strong>Materia:</strong> MATEMÁTICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/norma.png" alt="Docente Norma Tapia">
+                        <h4>LIC. TAPIA MINA NORMA</h4>
+                        <p><strong>Materia:</strong> COMUNICACIÓN Y LENGUAJE</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Jose Luis Téllez">
+                        <h4>LIC. TELLEZ JOSE LUIS</h4>
+                        <p><strong>Materia:</strong> MATEMÁTICA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/rosmery.png" alt="Docente Rosmery Teran">
+                        <h4>LIC. TERAN ESCALERA ROSMERY</h4>
+                        <p><strong>Materia:</strong> COMUNICACIÓN Y LENGUAJE</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Sandra Vidal">
+                        <h4>LIC. VIDAL MURILLO SANDRA SARAH</h4>
+                        <p><strong>Materia:</strong> LENGUA EXTRANJERA</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/mujer.png" alt="Docente Lisseth Villa">
+                        <h4>LIC. VILLA CRISPIN LISSETH</h4>
+                        <p><strong>Materia:</strong> COMUNICACIÓN Y LENGUAJE</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Eulogio Villegas">
+                        <h4>LIC. VILLEGAS YUCRA EULOGIO</h4>
+                        <p><strong>Materia:</strong> MATEMÁTICA FÍSICA Y CIENCIAS SOCIALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/rebeca.png" alt="Docente Rebeca Viraca">
+                        <h4>LIC. VIRACA AICA REBECA</h4>
+                        <p><strong>Materia:</strong> ARTES PLÁSTICAS Y VISUALES</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/SONIA.png" alt="Docente Sonia Yave">
+                        <h4>LIC. YAVE CRUZ SONIA</h4>
+                        <p><strong>Materia:</strong> MATEMÁTICA</p>
+                    </div>
+                </div>
+                 <div class="col-6 col-md-3 mb-4">
+                    <div class="docente-card">
+                        <img src="ESCUDO/hombre.png" alt="Docente Martín Zeballos">
+                        <h4>LIC. ZEBALLOS S. MARTIN Y.</h4>
+                        <p><strong>Materia:</strong> VALORES ESPIRITUALIDAD Y RELIGIÓN</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 contact-btn-wrapper">
+                <a href="contactanos.html" class="btn btn-lg">
+                    <i class="fas fa-envelope mr-2"></i> Contactar con Administración
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>📍 Quintanilla | Sacaba | Cochabamba</p>
+            <p>© 2025 U. E. Técnico Humanístico Paulo Freire. // u.e.t.h.paulofreire2015@gmail.com</p>
+            <div class="iconos-redes mt-3">
+                <a href="https://www.facebook.com/profile.php?id=100057132714670" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/u.e.t.h._paulo_freire/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@user-ls7od3ui3s" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

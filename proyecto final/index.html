@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U. E. Técnico Humanístico Paulo Freire</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ESCUDO/LOGO.png">
+
+    <style>
+        /* Paleta de Colores:
+             - #022b38 (Primary Dark: Header, Footer, Hover)
+             - #034357 (Secondary Dark: Nav, Botones, Títulos)
+             - #a0a0a0 (Accent Gray: Borders, Hovers sutiles)
+        */
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #a0a0a0; /* Fondo gris solicitado */
+            color: #333;
+        }
+
+        /* --- 1. Barra Superior (Header Principal) --- */
+        .top-bar {
+            background-color: #022b38; 
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px -6px rgba(0, 0, 0, 0.5); 
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center; 
+            
+            /* 🔥 CAMBIO: Eliminamos position: fixed, top, y z-index */
+            position: relative; 
+        }
+        .top-bar .school-name {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            flex-grow: 1; 
+            text-align: center; 
+        }
+        .top-bar .logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 20px; 
+            flex-shrink: 0;
+        }
+
+        /* Media Query para Barra Superior en móvil */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px 10px;
+            }
+            .top-bar .school-name {
+                font-size: 24px;
+                margin-top: 5px;
+            }
+            .top-bar .logo-img {
+                width: 60px;
+                height: 60px;
+                margin-right: 0; 
+            }
+            /* Ajuste del menú en móvil */
+            .header_menu {
+                flex-direction: column;
+            }
+            .header__menu__link {
+                margin: 5px 0;
+                padding: 5px 10px;
+            }
+            /* 🔥 CAMBIO: Quitamos el margin-top del carrusel en móvil, ya no es necesario */
+            #customCarousel {
+                margin-top: 0; 
+            }
+        }
+
+        /* --- 2. Menú (Navigation Bar) --- */
+        .header_menu {
+            background-color: #034357; 
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%; 
+        }
+        
+        header {
+            /* 🔥 CAMBIO: Eliminamos position: fixed, top, y z-index */
+            position: relative; 
+        }
+
+        .header__menu__link {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+        .header__menu__link:hover {
+            text-decoration: none;
+            border-bottom: 2px solid #a0a0a0;
+            color: #a0a0a0;
+        }
+
+        /* --- 3. Carrusel (Ajuste de Tamaño) --- */
+        #customCarousel {
+            /* 🔥 CAMBIO: Eliminamos margin-top, ya no es necesario el offset */
+            margin-top: 0; 
+            max-height: 500px; 
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        #customCarousel .carousel-item img {
+            height: 500px; 
+            object-fit: cover; 
+        }
+        .carousel-caption {
+            background: rgba(2, 43, 56, 0.7); 
+            padding: 15px;
+            border-radius: 5px;
+        }
+        @media (max-width: 768px) {
+            #customCarousel {
+                max-height: 300px;
+            }
+            #customCarousel .carousel-item img {
+                height: 300px;
+            }
+        }
+
+        /* --- 4. Sección de Contenido (Llamada a la Acción) --- */
+        #SOBRE-LA-UNIDAD-EDUCATIVA {
+            background-color: #fff; 
+            color: #022b38; 
+            padding: 50px 20px;
+            text-align: center;
+            margin: 20px auto; 
+            max-width: 1000px; 
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        #SOBRE-LA-UNIDAD-EDUCATIVA h1 {
+            font-weight: 700;
+            color: #034357; 
+            margin-bottom: 30px;
+            text-align: center; 
+        }
+        
+        /* --- ESTILOS PARA LA SECCIÓN DE DOCUMENTOS CLAVE --- */
+        #documentos-clave {
+            background-color: #fff;
+            padding: 40px 20px;
+            margin: 20px auto;
+            max-width: 1000px; 
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            /* 🔥 CAMBIO: Eliminamos scroll-margin-top */
+            scroll-margin-top: 0; 
+        }
+
+        #documentos-clave h2 {
+            font-weight: 700;
+            color: #022b38;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px solid #a0a0a0;
+            padding-bottom: 10px;
+        }
+
+        .document-item {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #a0a0a0;
+            border-radius: 8px;
+            text-align: center;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            height: auto; 
+        }
+        .document-item img {
+            max-width: 100%;
+            height: auto; 
+            max-height: 1000px; 
+            width: 100%; 
+            object-fit: contain; 
+            border-radius: 5px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            display: block; 
+        }
+        /* Fin de ESTILOS PARA LA SECCIÓN DE DOCUMENTOS CLAVE */
+
+
+        /* --- 5. Botones (Mejorados) --- */
+        .btn-custom {
+            background-color: #034357; 
+            border-color: #034357;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%; 
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-custom:hover {
+            background-color: #022b38; 
+            border-color: #022b38;
+            transform: translateY(-2px);
+            color: white;
+        }
+        .btn-custom:not(:disabled):not(.disabled).active, .btn-custom:not(:disabled):not(.disabled):active, .show > .btn-custom.dropdown-toggle {
+            background-color: #022b38; 
+            border-color: #022b38;
+        }
+
+        /* --- 6. Estilos para las Tarjetas Horizontales --- */
+        .content-container {
+            padding: 40px 20px;
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+        
+        .tarjeta-horizontal {
+            display: flex; 
+            align-items: flex-start; 
+            background-color: white; 
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tarjeta-horizontal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .tarjeta-horizontal img {
+            width: 35%; 
+            max-width: 350px; 
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 25px; 
+            flex-shrink: 0; 
+        }
+
+        .content-body {
+            width: 65%; 
+        }
+        
+        .content-body .titulo {
+            font-weight: 700;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #034357; 
+            text-align: left;
+        }
+
+        .content-body .descripcion {
+            font-size: 15px;
+            color: #555;
+            text-align: justify;
+        }
+        
+        /* Media Query para Apilamiento vertical en las tarjetas */
+        @media (max-width: 992px) {
+            .tarjeta-horizontal {
+                flex-direction: column; 
+                padding: 20px;
+                text-align: center;
+            }
+            .tarjeta-horizontal img {
+                width: 100%;
+                max-width: 80%; 
+                margin-right: 0;
+                margin-bottom: 20px; 
+            }
+            .content-body, .tarjeta-horizontal .content-body {
+                width: 100%;
+            }
+            .content-body .titulo {
+                text-align: center; 
+            }
+        }
+
+        /* --- 7. Footer --- */
+        footer {
+            background-color: #022b38; 
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 5px solid #034357;
+        }
+        .iconos-redes a {
+            font-size: 40px; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            transition: transform 0.3s ease-in-out, color 0.3s; 
+            color: #a0a0a0; 
+        }
+        .iconos-redes a:hover {
+            transform: scale(1.1); 
+            color: white; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <img src="LOGO OFICIAL.png" alt="Logo" class="logo-img">
+        <div class="school-name">U. E. Técnico Humanístico Paulo Freire</div>
+        </div>
+
+    <header>
+        <nav class="header_menu">
+            <a class="header__menu__link" href="index.html">INICIO</a>
+            <a class="header__menu__link" href="about.html">HORARIOS</a>
+            <a class="header__menu__link" href="entrevista.html">ENTREVISTAS</a> 
+            <a class="header__menu__link" href="docentes.html">PLANTEL DOC.</a>
+            <a class="header__menu__link" href="curriculo.html">LABORATORIOS</a>
+            <a class="header__menu__link" href="contactanos.html">CONTÁCTANOS</a>
+        </nav>
+    </header>
+
+    <div id="customCarousel" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#customCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#customCarousel" data-slide-to="1"></li>
+            <li data-target="#customCarousel" data-slide-to="2"></li>
+            <li data-target="#customCarousel" data-slide-to="3"></li>
+            <li data-target="#customCarousel" data-slide-to="4"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="ESCUDO/COLEGIO.jpg" class="d-block w-100" alt="Imagen 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Bienvenidos a Nuestra Unidad Educativa</h5>
+                    <p>Formando futuros líderes con educación de calidad.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="ESCUDO/dotaxcion.jpg" class="d-block w-100" alt="Imagen 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Instalaciones Modernas</h5>
+                    <p>Ofrecemos un espacio ideal para el aprendizaje.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="ESCUDO/promo.jpg" class="d-block w-100" alt="Imagen 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Actividades Extracurriculares</h5>
+                    <p>Fomentamos el desarrollo integral de nuestros estudiantes.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="ESCUDO/pastel.jpg" class="d-block w-100" alt="Imagen 4">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Eventos y Celebraciones</h5>
+                    <p>Participación activa de toda la comunidad educativa.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="ESCUDO/director.jpg" class="d-block w-100" alt="Imagen 5">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Equipo Directivo</h5>
+                    <p>Liderando con compromiso y profesionalismo.</p>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#customCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Anterior</span>
+        </a>
+        <a class="carousel-control-next" href="#customCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Siguiente</span>
+        </a>
+    </div>
+
+    <section id="SOBRE-LA-UNIDAD-EDUCATIVA" class="container">
+        <h1>"EDUCANDO PARA LA VIDA"</h1>
+        
+        <div class="row justify-content-center mt-5">
+            
+            <div class="col-md-4 col-lg-3 mb-3">
+                <a href="#reglamento-interno">
+                    <button class="btn btn-custom">REGLAMENTO INTERNO 2025</button>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-lg-3 mb-3">
+                <a href="#himno-colegio">
+                    <button class="btn btn-custom">HIMNO DE LA UNIDAD EDUCATIVA</button>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <div class="content-container">
+        
+        <div class="tarjeta-horizontal">
+            <img src="ESCUDO/pastel.jpg" alt="Aniversario de la unidad educativa">
+            <div class="content-body">
+                <div class="titulo">Historia y Aniversario de la Unidad Educativa</div>
+                <div class="descripcion">
+                    La Unidad Educativa Técnico Humanístico “Paulo Freire” fue fundada oficialmente el **30 de julio de 2015**, en la comunidad de Quintanilla, municipio de Sacaba, Cochabamba, Bolivia. Su creación surgió como respuesta a la necesidad de brindar una educación **integral, moderna y de calidad** a las y los estudiantes de la zona, integrando formación técnica con valores humanísticos.
+
+                    Desde sus inicios, la unidad educativa contó con el apoyo del Gobierno Autónomo Municipal de Sacaba y del Ministerio de la Presidencia, inaugurándose sus modernas instalaciones en **mayo de 2017**. El proyecto de construcción se realizó con una inversión significativa, demostrando el compromiso de las autoridades con la educación de la comunidad. La institución lleva el nombre del reconocido pedagogo brasileño **Paulo Freire**, un símbolo de una educación liberadora, crítica y transformadora. 
+                    
+                    A lo largo de los años, la U.E. Paulo Freire ha participado activamente en **actividades cívicas, ferias científicas, eventos culturales y deportivos**, destacándose por la disciplina, el talento y el compromiso de sus estudiantes y personal. Hoy en día, la Unidad Educativa es un orgullo para la comunidad de Quintanilla, un ejemplo de cómo la educación de calidad puede transformar vidas y construir un mejor futuro para el país.
+                </div>
+            </div>
+        </div>
+
+        <div class="tarjeta-horizontal">
+            <img src="ESCUDO/491684409_1200682375179508_967053582990469856_n.jpg" alt="Año deportivo">
+            <div class="content-body">
+                <div class="titulo">Año deportivo</div>
+                <div class="descripcion">
+                    El **Año Deportivo** es una celebración institucional clave que se lleva a cabo anualmente con el firme objetivo de ir más allá del ámbito académico e inculcar una **cultura de actividad física** y bienestar integral entre nuestros jóvenes. Este evento no es solo una competencia, sino una poderosa **herramienta pedagógica** que promueve activamente la salud y el desarrollo de habilidades sociales cruciales. 
+                    
+                    A través de disciplinas variadas, los estudiantes tienen la oportunidad de mejorar su condición física, desarrollar **disciplina**, y experimentar la importancia del **trabajo en equipo** y la estrategia. El Año Deportivo busca fortalecer los valores de compañerismo, respeto mutuo, juego limpio y esfuerzo continuo, elementos esenciales para la formación de ciudadanos responsables. 
+                    
+                    Además, actúa como un motor de integración y unidad, ya que reúne a estudiantes de diferentes cursos y niveles, **fortaleciendo la identidad institucional** y creando recuerdos duraderos que son esenciales para una experiencia educativa completa. Es una vitrina para descubrir y potenciar talentos deportivos, motivando a los estudiantes a mantener un estilo de vida activo y saludable mucho después de finalizar la jornada escolar.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section id="documentos-clave" class="container">
+        <h2 id="himno-colegio">Himno de la Unidad Educativa</h2>
+        <div class="document-item">
+            <img src="ESCUDO/Himno_page-0001.jpg" alt="Imagen del Himno de la Unidad Educativa" class="img-fluid">
+        </div>
+
+        <h2 id="reglamento-interno">Reglamento Interno 2025</h2>
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.1.jpg" alt="Reglamento Interno Página 1" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.2.jpg" alt="Reglamento Interno Página 2" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.3.jpg" alt="Reglamento Interno Página 3" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.4.jpg" alt="Reglamento Interno Página 4" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.5.jpg" alt="Reglamento Interno Página 5" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 mb-4">
+                <div class="document-item">
+                    <img src="ESCUDO/reglamento.6.jpg" alt="Reglamento Interno Página 6" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>&#x1F4CD; Quitanilla | Sacaba | Cochabamba
+            <p>&copy; 2025 U. E. Técnico Humanístico Paulo Freire. // u.e.t.h.paulofreire2015@gmail.com</p>
+            
+            <div class="iconos-redes mt-3">
+                <a href="https://www.facebook.com/profile.php?id=100057132714670" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/u.e.t.h._paulo_freire/" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/@user-ls7od3ui3s" target="_blank" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

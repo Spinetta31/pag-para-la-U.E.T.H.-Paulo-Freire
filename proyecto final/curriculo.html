@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorios | U. E. Paulo Freire</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ESCUDO/LOGO.png">
+
+    <style>
+        /* Paleta de Colores:
+           - #022b38 (Primary Dark: Header, Footer, Hover)
+           - #034357 (Secondary Dark: Nav, Botones, Títulos)
+           - #a0a0a0 (Accent Gray: Borders, Hovers sutiles / Fondo)
+        */
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #a0a0a0; /* Fondo gris solicitado */
+            color: #333;
+        }
+
+        /* --- 1. Barra Superior (Header Principal) --- */
+        .top-bar {
+            background-color: #022b38; /* Primary Dark */
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px -6px rgba(0, 0, 0, 0.5); 
+            display: flex;
+            justify-content: flex-start; /* Logo a la izquierda */
+            align-items: center;
+        }
+
+        .top-bar img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 20px; /* Espacio entre logo y texto */
+            flex-shrink: 0;
+        }
+
+        .school-name {
+            font-size: 36px;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            /* Centrado del texto */
+            flex-grow: 1; 
+            text-align: center;
+        }
+        
+        /* Ocultamos los íconos sociales que estaban en el código original del usuario */
+        .social-icons {
+            display: none;
+        }
+        
+
+        /* --- 2. Menú (Navigation Bar) --- */
+        .header_menu {
+            display: flex; /* Asegura que el menú se vea bien en desktop */
+            justify-content: center;
+            background-color: #034357; /* Secondary Dark */
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__menu__link {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+
+        .header__menu__link:hover {
+            text-decoration: none;
+            border-bottom: 2px solid #a0a0a0; /* Accent Gray */
+            color: #a0a0a0;
+        }
+        
+        /* Media Query para móvil */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px 10px;
+            }
+            .top-bar .school-name {
+                font-size: 24px;
+                margin-top: 5px;
+                text-align: center;
+                margin-left: 0;
+            }
+            .top-bar img {
+                width: 60px;
+                height: 60px;
+                margin-right: 0;
+            }
+            .header_menu {
+                flex-direction: column;
+            }
+            .header__menu__link {
+                margin: 5px 0;
+                padding: 5px 10px;
+            }
+        }
+
+        /* --- 3. Galería de Tarjetas (Laboratorios) --- */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            justify-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-grow: 1; /* Permite que el contenido ocupe el espacio */
+        }
+
+        .tarjeta {
+            background-color: white; /* Tarjeta blanca */
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .titulo {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #034357; /* Secondary Dark for title */
+        }
+
+        .descripcion {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+        }
+
+        /* --- 4. Pie de página --- */
+        footer {
+            background-color: #022b38; 
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 5px solid #034357;
+        }
+        .iconos-redes a {
+            font-size: 40px; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            transition: transform 0.3s ease-in-out, color 0.3s; 
+            color: #a0a0a0; 
+        }
+        .iconos-redes a:hover {
+            transform: scale(1.1); 
+            color: white; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <img src="LOGO OFICIAL.png" alt="Logo" class="logo-img">
+        <div class="school-name">U. E. Técnico Humanístico Paulo Freire</div>
+        </div>
+
+    <header>
+        <nav class="header_menu">
+            <a class="header__menu__link" href="index.html">INICIO</a>
+            <a class="header__menu__link" href="about.html">HORARIOS</a>
+            <a class="header__menu__link" href="entrevista.html">ENTREVISTAS</a> 
+            <a class="header__menu__link" href="docentes.html">PLANTEL DOC.</a>
+            <a class="header__menu__link" href="curriculo.html">LABORATORIOS</a>
+            <a class="header__menu__link" href="contactanos.html">CONTÁCTANOS</a>
+        </nav>
+    </header>
+
+    <div class="galeria">
+        <div class="tarjeta">
+            <img src="ESCUDO/5b5c5d45-e5ee-4915-afe0-250d7371cc29.jpg" alt="Laboratorio de Sistemas Informáticos">
+            <div class="titulo">Laboratorio Sistemas Informáticos</div>
+            <div class="descripcion">
+                El **Laboratorio de Sistemas Informáticos** es un espacio fundamental para la formación técnica, equipado con **computadoras de última generación** y acceso a internet de alta velocidad. Aquí, los estudiantes aplican conocimientos en programación, diseño web y mantenimiento de hardware, fomentando el desarrollo de habilidades digitales cruciales para el futuro. La foto captura un momento de **trabajo práctico y colaborativo** donde se ve la aplicación directa de la teoría en proyectos reales.
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="ESCUDO/482003406_1166702281910851_546376028418535005_n.jpg" alt="Laboratorio Científico">
+            <div class="titulo">Laboratorio Científico</div>
+            <div class="descripcion">
+                El **Laboratorio Científico** es un entorno dedicado a la **exploración práctica de la Física y la Química**. Está equipado con material de vidrio, microscopios y reactivos seguros, permitiendo a los alumnos realizar experimentos y comprobaciones empíricas. Este espacio promueve el **pensamiento analítico y la curiosidad**, transformando conceptos abstractos en experiencias tangibles y reforzando el método científico.
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="ESCUDO/c4d76c74-4d12-492f-b129-6fa000be2b1f.jpg" alt="Laboratorio sin estudiantes">
+            <div class="titulo">Laboratorio Sistemas Informáticos (Mantenimiento)</div>
+            <div class="descripcion">
+                Esta vista muestra el **Laboratorio de Sistemas Informáticos en su estado de conservación**, con las computadoras protegidas por fundas. Esto subraya el compromiso de la unidad educativa con el **cuidado y la longevidad del equipamiento técnico**. La organización y el mantenimiento preventivo son claves para garantizar que los recursos tecnológicos estén siempre disponibles y en óptimas condiciones para la siguiente sesión de clases, asegurando la continuidad educativa.
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&#x1F4CD; Quitanilla | Sacaba | Cochabamba
+            <p>&copy; 2025 U. E. Técnico Humanístico Paulo Freire. // u.e.t.h.paulofreire2015@gmail.com</p>
+            
+            <div class="iconos-redes mt-3">
+                <a href="https://www.facebook.com/profile.php?id=100057132714670" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/u.e.t.h._paulo_freire/" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/@user-ls7od3ui3s" target="_blank" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

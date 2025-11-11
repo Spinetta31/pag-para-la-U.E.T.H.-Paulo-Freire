@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | U. E. Paulo Freire</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="ESCUDO/LOGO.png">
+    <style>
+        /* Paleta de Colores:
+           - #022b38 (Primary Dark: Header, Footer, Hover)
+           - #034357 (Secondary Dark: Nav, Botones, Títulos)
+           - #a0a0a0 (Accent Gray / Fondo)
+        */
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #a0a0a0; /* Fondo gris solicitado */
+            color: #333;
+        }
+
+        /* --- 1. Barra Superior (Header Principal) --- */
+        .top-bar {
+            background-color: #022b38; /* Primary Dark */
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px -6px rgba(0, 0, 0, 0.5); 
+            display: flex;
+            justify-content: flex-start; /* Logo a la izquierda */
+            align-items: center;
+        }
+        
+        .top-bar img {
+            width: 80px; 
+            height: 80px;
+            object-fit: cover;
+            margin-right: 20px; 
+            flex-shrink: 0;
+        }
+
+        .school-name-container {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            flex-grow: 1; 
+            text-align: center; 
+        }
+
+        /* --- 2. Menú de navegación --- */
+        .header_menu {
+            display: flex;
+            justify-content: center;
+            background-color: #034357; /* Secondary Dark */
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header__menu__link {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px; 
+            font-weight: 600;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+        .header__menu__link:hover {
+            text-decoration: none;
+            border-bottom: 2px solid #022b38; 
+            color: #f8f8f8;
+        }
+
+        /* --- 3. Contenido de Contacto --- */
+        .contact-section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-section h2 {
+            font-weight: 700;
+            color: #022b38;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Estilos para la Información de Contacto */
+        .info-card {
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        .info-card i {
+            color: #034357;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .info-card:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Estilos para el Mapa */
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 350px;
+            margin-bottom: 30px;
+            border: 3px solid #034357;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- 4. Formulario de Contacto (Estilos integrados) --- */
+        .contact-section form { 
+            width: 100%;
+            max-width: 500px; /* Limitar el ancho del formulario para centrarlo */
+            margin: 20px auto 0; /* Centrar el formulario */
+        }
+        
+        .contact-section form label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #022b38;
+        }
+
+        .contact-section form input, 
+        .contact-section form textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #a0a0a0; /* Accent Gray border */
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .contact-section form input:focus, 
+        .contact-section form textarea:focus {
+            border-color: #034357;
+            box-shadow: 0 0 0 0.2rem rgba(3, 67, 87, 0.25);
+            outline: none;
+        }
+
+        .contact-section form button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: #034357; /* Secondary Dark */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-section form button:hover {
+            background-color: #022b38; /* Primary Dark for hover */
+        }
+
+        /* --- 5. Pie de página --- */
+        footer {
+            background-color: #022b38; 
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 5px solid #034357;
+        }
+        .iconos-redes a {
+            font-size: 40px; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            transition: transform 0.3s ease-in-out, color 0.3s; 
+            color: #a0a0a0; 
+        }
+        .iconos-redes a:hover {
+            transform: scale(1.1); 
+            color: white; 
+        }
+
+        /* Media Query para móvil */
+        @media (max-width: 768px) {
+             .top-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .school-name-container {
+                font-size: 24px;
+                margin-top: 5px;
+            }
+            .top-bar img {
+                width: 60px;
+                height: 60px;
+                margin-right: 0;
+            }
+            .header_menu {
+                flex-direction: column;
+            }
+            .header__menu__link {
+                margin: 5px 0;
+            }
+            .contact-section {
+                margin: 15px 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <img src="LOGO OFICIAL.png" alt="Logo">
+        <div class="school-name-container">U. E. Técnico Humanístico Paulo Freire</div>
+    </div>
+
+    <header>
+        <nav class="header_menu">
+            <a class="header__menu__link" href="index.html">INICIO</a>
+            <a class="header__menu__link" href="about.html">HORARIOS</a>
+            <a class="header__menu__link" href="entrevista.html">ENTREVISTAS</a> 
+            <a class="header__menu__link" href="docentes.html">PLANTEL DOC.</a>
+            <a class="header__menu__link" href="curriculo.html">LABORATORIOS</a>
+            <a class="header__menu__link" href="contactanos.html">CONTÁCTANOS</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="contact-section">
+            <h2>FORMULARIO DE CONTACTO Y UBICACIÓN</h2>
+
+            <div class="row mb-5">
+                <div class="col-md-5">
+                    <h3 class="h5 mb-4" style="color: #034357;">Información Institucional</h3>
+                    
+                    <div class="info-card">
+                        <p class="mb-1"><i class="fas fa-map-marker-alt"></i> **Dirección:** Quintanilla, Sacaba, Cochabamba, Bolivia</p>
+                    </div>
+
+                    <div class="info-card">
+                        <p class="mb-1"><i class="fas fa-phone-alt"></i> **Teléfono de Secretaría:** 310 2269822</p>
+                    </div>
+
+                    <div class="info-card">
+                        <p class="mb-1"><i class="fas fa-envelope"></i> **Email Oficial:** u.e.t.h.paulofreire2015@gmail.com</p>
+                    </div>
+
+                    <p class="mt-4 text-muted small">
+                        *Para entrevistas con docentes o administración, consulte la sección "Horario, Entrevistas..."
+                    </p>
+                </div>
+
+                <div class="col-md-7">
+                    <h3 class="h5 mb-3" style="color: #034357;">Nuestra Ubicación</h3>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed/v1/search?q=-17.385621%2C%20-66.110325&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="Ubicación de la Unidad Educativa Paulo Freire">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <h3 class="h5 mb-4 mt-5 text-center" style="color: #034357;">Envíanos un Mensaje</h3>
+            
+            <form action="https://formsubmit.co/marcelo.informatica08@gmail.com" method="POST">
+                <label for="name">Nombre</label>
+                <input type="text" name="name" id="name" placeholder="Tu nombre" required>
+
+                <label for="phone">Teléfono</label>
+                <input type="tel" name="phone" id="phone" placeholder="Tu teléfono" required>
+
+                <label for="email">Correo Electrónico</label>
+                <input type="email" name="email" id="email" placeholder="Tu email" required>
+
+                <label for="message">Mensaje</label>
+                <textarea name="message" id="message" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="http://127.0.0.1:5500/index.html">
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <p>&#x1F4CD; Quitanilla | Sacaba | Cochabamba
+            <p>&copy; 2025 U. E. Técnico Humanístico Paulo Freire. // u.e.t.h.paulofreire2015@gmail.com</p>
+            
+            <div class="iconos-redes mt-3">
+                <a href="https://www.facebook.com/profile.php?id=100057132714670" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/u.e.t.h._paulo_freire/" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/@user-ls7od3ui3s" target="_blank" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
